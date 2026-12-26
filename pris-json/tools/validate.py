@@ -7,7 +7,7 @@ File naming convention:
 
 Besides JSON Schema validation, the script runs consistency checks that
 JSON Schema cannot express:
-  - "Option N" keys start at 1 and are consecutive;
+  - numbered alternatives ("Option 1", "Option 2", ...) start at 1 and have no gaps;
   - a pattern does not list itself among its related patterns;
   - every PET chosen for a privacy requirement is one of the implementation
     techniques of the Privacy Process Pattern applied to its process
@@ -91,7 +91,13 @@ def validate_paths(paths: list[Path]) -> tuple[list[str], list[str]]:
     warnings: list[str] = []
     documents: list[tuple[Path, str, object]] = []
 
-    for path in collect(paths):
+    try:
+        files = collect(paths)
+    except FileNotFoundError as exc:
+        return [f"Path not found: {exc}"], []
+    if not files:
+        return ["No files to validate. Expected *.requirement.json or *.pattern.json"], []
+    for path in files:
         kind = kind_of(path)
         if kind is None:
             errors.append(f"{path}: name must end in .requirement.json or .pattern.json")
@@ -156,7 +162,7 @@ def main() -> int:
         print(f"WARNING {w}")
     for e in errors:
         print(f"ERROR   {e}")
-    n_files = len(collect(paths))
+    n_files = len(collect(paths)) if all(p.exists() for p in paths) else 0
     if errors or (args.strict and warnings):
         print(f"FAILED: {len(errors)} error(s), {len(warnings)} warning(s) in {n_files} file(s)")
         return 1
