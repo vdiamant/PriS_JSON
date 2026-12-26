@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Self-tests for the PriS JSON schemas and validator (no pytest needed).
 
-Run from the repository root:  python tests/run_tests.py
+Run from pris-json/:  python tests/run_tests.py
 """
 from __future__ import annotations
 
@@ -36,6 +36,11 @@ def check(condition: bool, message: str, failures: list[str]) -> None:
 
 def main() -> int:
     failures: list[str] = []
+
+    errors, _ = validate_paths([ROOT / "templates"])
+    check(any("No files to validate" in e for e in errors), "templates alone cannot pass validation", failures)
+    errors, _ = validate_paths([ROOT / "missing-input-for-test"])
+    check(any("Path not found" in e for e in errors), "missing input is reported", failures)
 
     errors, warnings = validate_paths([ROOT / "examples"])
     check(not errors and not warnings, f"examples validate cleanly {errors + warnings}", failures)
