@@ -1,12 +1,5 @@
 # BPMN representations
 
-This repository does not include native editable BPMN files.
+The JSON pattern in Listing 4 records the textual description of the Anonymity pattern. For the process diagrams, see [Diamantopoulou et al. (2017)](https://doi.org/10.1007/978-3-319-58469-0_33). Native editable BPMN files are unavailable.
 
-The process representations of the Privacy Process Patterns
-are documented in the original publications. The JSON files
-provided here represent the textual descriptions of patterns
-and their relationships with privacy requirements, goals,
-processes, and candidate implementation techniques.
-
-For the original process-pattern representations, see the
-publications listed in the main repository README.
+[Back to the repository guide](../../../README.md)
