@@ -1,0 +1,29 @@
+{
+  "title": "PriS JSON Templates, Schemas and Validation Tools",
+  "creators": [
+    {
+      "name": "Kalloniatis, Christos",
+      "affiliation": "University of the Aegean, Greece"
+    },
+    {
+      "name": "Diamantopoulou, Vasiliki",
+      "affiliation": "University of the Aegean, Greece"
+    },
+    {
+      "name": "Kavakli, Evangelia",
+      "affiliation": "University of the Aegean, Greece"
+    },
+    {
+      "name": "Gritzalis, Stefanos",
+      "affiliation": "University of Piraeus, Greece"
+    }
+  ],
+  "description": "Companion software for Section 7.3 of “From Privacy Requirements to Privacy-Aware System Design: The Evolution and Applications of the PriS Methodology”. The templates and Career Office examples correspond to Listings 1–4. JSON Schemas, a Python validator and tests support structural validation and selected consistency checks. The MIT licence covers the original schemas, validator and tests. See the README for the provenance of the templates and examples.",
+  "license": "mit",
+  "keywords": [
+    "Privacy requirements engineering",
+    "Privacy Safeguard (PriS)",
+    "JSON Schema",
+    "Privacy Process Patterns"
+  ]
+}
