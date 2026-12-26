@@ -1,5 +1,7 @@
 # PriS JSON templates and Career Office examples
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25660236.svg)](https://doi.org/10.5281/zenodo.25660236)
+
 Section 7.3 of the PriS retrospective illustrates how to record a privacy requirement and a Privacy Process Pattern in JSON. In the Career Office example, graduates return questionnaires. The requirement concerns anonymity when collecting responses (P4.3). The pattern describes ways to support anonymity and the trade-offs involved.
 
 ## Where to start
@@ -56,7 +58,7 @@ The schemas, validator and tests were developed for the retrospective. The archi
 
 ## Citation
 
-For the accompanying code and examples, cite [PriS JSON templates and Career Office examples](https://github.com/vdiamant/PriS_JSON) and identify the release or commit used.
+Kalloniatis, C., Diamantopoulou, V., Kavakli, E., & Gritzalis, S. (2026). *PriS JSON Templates, Schemas and Validation Tools* (v1.0.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25660236
 
 ## License
 
